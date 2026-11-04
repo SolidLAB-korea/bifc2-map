@@ -65,8 +65,8 @@ create policy "Stores are writable by designated administrator"
 on public.stores
 for all
 to authenticated
-using ((select auth.uid()) = 'e0218862-5c5b-4b90-b885-7e36eb02c326'::uuid)
-with check ((select auth.uid()) = 'e0218862-5c5b-4b90-b885-7e36eb02c326'::uuid);
+using ((select auth.uid()) = '0153f00c-4694-4be5-8567-5174768b5f95'::uuid)
+with check ((select auth.uid()) = '0153f00c-4694-4be5-8567-5174768b5f95'::uuid);
 
 create table if not exists public.route_settings (
   floor text primary key check (floor in ('1F', '2F', '3F')),
@@ -114,8 +114,8 @@ create policy "Route settings are writable by designated administrator"
 on public.route_settings
 for all
 to authenticated
-using ((select auth.uid()) = 'e0218862-5c5b-4b90-b885-7e36eb02c326'::uuid)
-with check ((select auth.uid()) = 'e0218862-5c5b-4b90-b885-7e36eb02c326'::uuid);
+using ((select auth.uid()) = '0153f00c-4694-4be5-8567-5174768b5f95'::uuid)
+with check ((select auth.uid()) = '0153f00c-4694-4be5-8567-5174768b5f95'::uuid);
 
 do $$
 begin

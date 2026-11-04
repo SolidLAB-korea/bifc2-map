@@ -2,7 +2,7 @@ import type { Subscription } from "@supabase/supabase-js";
 import { supabaseClient } from "./supabaseClient";
 
 // This UUID is not a secret. The database policy is the authority that enforces it.
-const administratorUserId = "e0218862-5c5b-4b90-b885-7e36eb02c326";
+const administratorUserId = "0153f00c-4694-4be5-8567-5174768b5f95";
 
 export async function getAdminSessionState() {
   if (!supabaseClient) return false;
