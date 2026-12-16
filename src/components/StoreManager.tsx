@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { categories, floors } from "../data/stores";
 import { useI18n } from "../i18n";
 import BuildInfo from "./BuildInfo";
+import { floorAspectRatioMap, floorImageMap } from "./MapView";
+import { supabaseClient } from "../utils/supabaseClient";
 import type { Floor, Store } from "../types/store";
 import { getRouteNodeOptions } from "../utils/indoorRoute";
 import { getAdminSessionState, signInAdmin, signOutAdmin, subscribeAdminSession } from "../utils/adminAuth";
@@ -352,6 +354,8 @@ export default function StoreManager({
                     </button>
                   </div>
 
+                  {isModalOpen && <PendingMapStores readOnly={readOnly} />}
+
                   <label className="block text-sm font-bold text-slate-700" htmlFor="manager-store-select">
                     수정할 매장 선택
                   </label>
@@ -663,4 +667,105 @@ function compactTranslations(translation: NonNullable<Store["translations"]>["en
 function clampPercent(value: number) {
   if (Number.isNaN(value)) return 50;
   return Math.min(100, Math.max(0, value));
+}
+
+type PendingMapStore = Pick<Store, "id" | "name" | "location"> & { floor: Floor };
+
+function PendingMapStores({ readOnly }: { readOnly: boolean }) {
+  const [entries, setEntries] = useState<PendingMapStore[]>([]);
+  const [selectedId, setSelectedId] = useState("");
+  const [point, setPoint] = useState<{ x: number; y: number } | null>(null);
+  const [loadedMap, setLoadedMap] = useState("");
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [saving, setSaving] = useState(false);
+  const selected = entries.find((entry) => entry.id === selectedId);
+
+  useEffect(() => {
+    const client = supabaseClient;
+    if (!client) return;
+    let active = true;
+    void (async () => {
+      const { data, error } = await client.from("pending_map_stores")
+        .select("id,name,floor,location").order("floor").order("location");
+      if (!active) return;
+      if (error) setError("좌표 대기 목록을 불러오지 못했습니다. 관리자 메뉴를 다시 열어 주세요.");
+      else setEntries((data ?? []) as PendingMapStore[]);
+    })();
+    return () => { active = false; };
+  }, []);
+
+  const publish = async () => {
+    const client = supabaseClient;
+    if (!client || !selected || !point || saving || readOnly) return;
+    setSaving(true);
+    setError("");
+    try {
+      const { data, error } = await client.rpc("publish_pending_map_store", {
+        p_id: selected.id, p_x: point.x, p_y: point.y
+      });
+      if (error || data !== selected.id) {
+        setError("저장을 확인하지 못했습니다. 다시 누르기 전에 관리자 메뉴를 닫았다 열고 목록을 확인해 주세요.");
+        return;
+      }
+      setEntries((previous) => previous.filter((entry) => entry.id !== selected.id));
+      setSelectedId("");
+      setPoint(null);
+      setNotice(selected.name + " 위치를 저장해 공개 지도에 추가했습니다.");
+      window.dispatchEvent(new Event("stores-updated"));
+    } catch {
+      setError("연결을 확인하고 관리자 메뉴를 다시 열어 저장 여부를 확인해 주세요.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (!error && !notice && entries.length === 0) return null;
+  return (
+    <section className="mb-5 grid gap-3 rounded-lg border border-blue-200 bg-blue-50 p-3" aria-label="좌표 지정 대기">
+      <h3 className="text-sm font-black text-primary">좌표 지정 대기 ({entries.length})</h3>
+      {notice && <p role="status" className="text-sm text-slate-700">{notice}</p>}
+      {error && <p role="alert" className="text-sm font-bold text-red-700">{error}</p>}
+      {entries.length > 0 && (
+        <label className="grid gap-1 text-sm font-bold">
+          위치를 지정할 매장
+          <select className="min-h-11 rounded border border-slate-300 bg-white px-2" value={selectedId} disabled={saving}
+            onChange={(event) => { setSelectedId(event.target.value); setPoint(null); setLoadedMap(""); setError(""); setNotice(""); }}>
+            <option value="">매장 선택</option>
+            {entries.map((entry) => <option key={entry.id} value={entry.id}>{entry.location} · {entry.name}</option>)}
+          </select>
+        </label>
+      )}
+      {selected && (
+        <>
+          <p className="text-sm text-slate-700">층과 호수는 저장돼 있습니다. 지도에서 복도 쪽 매장 입구를 눌러 주세요.</p>
+          <div key={selected.id} className="relative w-full cursor-crosshair overflow-hidden rounded bg-white ring-1 ring-slate-300"
+            style={{ aspectRatio: floorAspectRatioMap[selected.floor] }}
+            onClick={(event) => {
+              if (loadedMap !== selected.id || saving || readOnly) return;
+              const rect = event.currentTarget.getBoundingClientRect();
+              if (!rect.width || !rect.height) return;
+              setPoint({
+                x: Math.round(Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)) * 1000) / 10,
+                y: Math.round(Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)) * 1000) / 10
+              });
+            }}>
+            <img draggable={false} src={floorImageMap[selected.floor]} alt={selected.floor + " 도면"}
+              className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
+              onLoad={() => setLoadedMap(selected.id)}
+              onError={() => setError("층별 도면을 불러오지 못했습니다. 좌표는 저장되지 않았습니다.")} />
+            {point && <span aria-hidden="true" className="pointer-events-none absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-red-600 shadow"
+              style={{ left: point.x + "%", top: point.y + "%" }} />}
+          </div>
+          <div className="flex items-center justify-between gap-2 text-sm">
+            <span>{point ? "X " + point.x + "% · Y " + point.y + "%" : "아직 선택하지 않음"}</span>
+            <button type="button" onClick={() => void publish()} disabled={!point || saving || !!error || readOnly}
+              className="min-h-10 rounded bg-primary px-3 font-bold text-white disabled:opacity-40">
+              {saving ? "저장 중…" : "좌표 저장하고 지도에 추가"}
+            </button>
+          </div>
+        </>
+      )}
+    </section>
+  );
 }
