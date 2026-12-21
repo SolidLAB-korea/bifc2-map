@@ -401,6 +401,13 @@ export default function HomePage() {
         onClose={() => setIsSheetOpen(false)}
       />
       </main>
+      {language === "ko" && !selectedStore && (
+        <div className="app-container pb-3 pt-2">
+          <a className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-bold text-primary underline underline-offset-4" href="/guide/jongno-bookstore/">
+            BIFC2 종로문고 가는 길
+          </a>
+        </div>
+      )}
     </>
   );
 }
