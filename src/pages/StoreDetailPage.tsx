@@ -79,6 +79,11 @@ export default function StoreDetailPage() {
           <h3 className="text-sm font-black text-primary">{t("actions")}</h3>
           <div className="mt-3 grid gap-2">
             <ActionLink label={t("viewOnMap")} href={`/?floor=${store.floor}&store=${store.id}`} internal variant="primary" />
+            <ActionLink
+              label={language === "en" ? "Show the full 3D route" : "전체 경로 3D로 보기"}
+              href={`/?${new URLSearchParams({ floor: store.floor, store: store.id, guide: "1" })}`}
+              internal
+            />
             <ActionLink label={t("call")} href={createPhoneHref(store.phone)} disabled={!createPhoneHref(store.phone)} />
             <ActionLink
               label={t("naverPlace")}

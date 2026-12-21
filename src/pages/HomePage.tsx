@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { Component, lazy, Suspense, useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import CategoryFilter from "../components/CategoryFilter";
 import CorridorManager from "../components/CorridorManager";
@@ -21,6 +22,14 @@ import { getAdminSessionState, subscribeAdminSession } from "../utils/adminAuth"
 import { createStore, deleteStore, getStoreDataSource, loadStores, resetStores, updateStore } from "../utils/storeRepository";
 import { subscribeStoresRealtime } from "../utils/storeSync";
 
+const StoreJourneyGuide = lazy(() => import("../components/StoreJourneyGuide"));
+
+class JourneyBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? this.props.fallback : this.props.children; }
+}
+
 export default function HomePage() {
   const { categoryLabel, language, storeText, t } = useI18n();
   const [searchParams] = useSearchParams();
@@ -29,6 +38,10 @@ export default function HomePage() {
   const [selectedFloor, setSelectedFloor] = useState<Floor>("1F");
   const [selectedStore, setSelectedStore] = useState<Store | null>(null);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [showJourney, setShowJourney] = useState(false);
+  useEffect(() => {
+    setShowJourney(searchParams.get("guide") === "1");
+  }, [searchParams]);
   const [showCorridors, setShowCorridors] = useState(false);
   const [pickedCorridorPoint, setPickedCorridorPoint] = useState<RoutePoint | null>(null);
   const [pickedRoutePoint, setPickedRoutePoint] = useState<RoutePoint | null>(null);
@@ -111,7 +124,7 @@ export default function HomePage() {
     if (store) {
       setSelectedFloor(store.floor as Floor);
       setSelectedStore(store);
-      setIsSheetOpen(true);
+      setIsSheetOpen(searchParams.get("guide") !== "1");
       return;
     }
 
@@ -159,6 +172,7 @@ export default function HomePage() {
     selectedRoute?.floor === selectedFloor ? (language === "en" ? selectedRoute.startLabelEn : selectedRoute.startLabelKo) : undefined;
 
   const handleStoreSelect = (store: Store) => {
+    setShowJourney(false);
     setSelectedFloor(store.floor as Floor);
     setSelectedStore(store);
     setPickedRoutePoint(null);
@@ -166,6 +180,7 @@ export default function HomePage() {
   };
 
   const handleMobileStoreSelect = (store: Store) => {
+    setShowJourney(false);
     setSelectedFloor(store.floor as Floor);
     setSelectedStore(store);
     setPickedRoutePoint(null);
@@ -173,6 +188,7 @@ export default function HomePage() {
   };
 
   const handleFloorSelect = (floor: Floor) => {
+    setShowJourney(false);
     setSelectedFloor(floor);
     setSelectedStore(null);
     setPickedRoutePoint(null);
@@ -180,6 +196,7 @@ export default function HomePage() {
   };
 
   const handleRoutePointPick = (point: RoutePoint) => {
+    setShowJourney(false);
     setSelectedStore(null);
     setIsSheetOpen(false);
     setPickedRoutePoint(point);
@@ -236,6 +253,21 @@ export default function HomePage() {
 
   return (
     <>
+      {selectedStore && selectedRoute && !(isAdmin && showCorridors) && (
+        <div className="app-container min-w-0 py-2">
+          {showJourney ? (
+            <JourneyBoundary key={selectedStore.id} fallback={<p role="status">{language === "en" ? "The 3D guide could not load. Use the original map below." : "입체 경로를 불러오지 못했습니다. 아래의 기존 지도를 이용하세요."}</p>}>
+              <Suspense fallback={<p role="status">{language === "en" ? "Loading route view…" : "입체 경로를 불러오는 중입니다…"}</p>}>
+                <StoreJourneyGuide store={selectedStore} stores={visibleStoreItems} route={selectedRoute} onClose={() => setShowJourney(false)} />
+              </Suspense>
+            </JourneyBoundary>
+          ) : (
+            <button type="button" className="min-h-11 rounded-lg border border-slate-200 bg-white px-4 text-sm font-black text-primary" onClick={() => { setIsSheetOpen(false); setShowJourney(true); }}>
+              {language === "en" ? "Show the full 3D route" : "전체 경로 3D로 보기"}
+            </button>
+          )}
+        </div>
+      )}
       <div className="sm:hidden">
         <MobileMapExplorer
           floor={selectedFloor}
@@ -252,6 +284,7 @@ export default function HomePage() {
           onFloorChange={handleFloorSelect}
           onStoreSelect={handleMobileStoreSelect}
           onStoreClear={() => {
+            setShowJourney(false);
             setSelectedStore(null);
             setPickedRoutePoint(null);
             setIsSheetOpen(false);
