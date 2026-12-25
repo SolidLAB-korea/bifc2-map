@@ -6,9 +6,10 @@ import ThemeSelector from "./ThemeSelector";
 type HeaderProps = {
   selectedTheme: ThemeId;
   onThemeSelect: (theme: ThemeId) => void;
+  onCloseEvents?: ()=>void;
 };
 
-export default function Header({ selectedTheme, onThemeSelect }: HeaderProps) {
+export default function Header({ selectedTheme, onThemeSelect,onCloseEvents }: HeaderProps) {
   const { language, setLanguage, t } = useI18n();
   const location = useLocation();
   const nextLanguage = language === "ko" ? "en" : "ko";
@@ -33,7 +34,9 @@ export default function Header({ selectedTheme, onThemeSelect }: HeaderProps) {
           <Link
             to="/events"
             state={{eventBackground:location}}
-            aria-haspopup="dialog"
+            aria-expanded={location.pathname === "/events"}
+            aria-controls="public-events-menu"
+            onClick={e=>{if(location.pathname==="/events"){e.preventDefault();onCloseEvents?.();}}}
             className="hidden rounded-lg border border-white/30 px-3 py-2 text-xs font-bold text-white sm:flex sm:min-h-11 sm:items-center sm:text-sm"
             aria-label={`${t("events")} page`}
           >

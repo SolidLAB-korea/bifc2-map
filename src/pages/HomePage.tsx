@@ -8,8 +8,6 @@ import MapView from "../components/MapView";
 import MobileMapExplorer from "../components/MobileMapExplorer";
 import SearchBar from "../components/SearchBar";
 import SiteGuide from "../components/SiteGuide";
-import PublicEventsPanel from "../components/PublicEventsPanel";
-import { usePublicEvents } from "../hooks/usePublicEvents";
 import StoreBottomSheet, { StoreFacts } from "../components/StoreBottomSheet";
 import StoreList from "../components/StoreList";
 import StoreManager from "../components/StoreManager";
@@ -26,7 +24,6 @@ import { subscribeStoresRealtime } from "../utils/storeSync";
 export default function HomePage() {
   const { categoryLabel, language, storeText, t } = useI18n();
   const [searchParams] = useSearchParams();
-  const eventState = usePublicEvents();
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("전체");
   const [selectedFloor, setSelectedFloor] = useState<Floor>("1F");
@@ -242,10 +239,7 @@ export default function HomePage() {
 
   return (
     <>
-      <div className="flex h-[calc(100dvh-8.5rem)] min-h-[30rem] flex-col sm:hidden">
-        <div className="app-container shrink-0 py-1">
-          <PublicEventsPanel language={language} summary {...eventState} />
-        </div>
+      <div className="flex h-[calc(100dvh-11.5rem)] min-h-[27rem] flex-col sm:hidden">
         <MobileMapExplorer
           floor={selectedFloor}
           stores={floorStores}
@@ -268,9 +262,6 @@ export default function HomePage() {
         />
       </div>
 
-      <div className="app-container hidden pt-2 sm:block">
-        <PublicEventsPanel language={language} summary {...eventState} />
-      </div>
       <main className="app-container hidden min-w-0 gap-2 py-2 sm:grid sm:gap-4 sm:py-4">
       <section
         className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white p-2.5 shadow-panel sm:p-4"

@@ -7,7 +7,7 @@ const navItems = [
   { to: "/favorites", labelKey: "favorites", icon: "★" }
 ] as const;
 
-export default function BottomNav() {
+export default function BottomNav({onCloseEvents}:{onCloseEvents?:()=>void}) {
   const { t } = useI18n();
   const location = useLocation();
 
@@ -19,7 +19,9 @@ export default function BottomNav() {
             key={item.to}
             to={item.to}
             state={item.to === "/events" ? {eventBackground:location} : undefined}
-            aria-haspopup={item.to === "/events" ? "dialog" : undefined}
+            aria-expanded={item.to==="/events"?location.pathname==="/events":undefined}
+            aria-controls={item.to==="/events"?"public-events-menu":undefined}
+            onClick={e=>{if(item.to==="/events"&&location.pathname==="/events"){e.preventDefault();onCloseEvents?.();}}}
             className={({ isActive }) =>
               `flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-bold ${
                 isActive ? "text-accent" : "text-slate-500"
