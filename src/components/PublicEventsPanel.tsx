@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { eventMapPath, groupVisibleEvents, type EventFeed, type PublicEvent } from '../utils/publicEvents';
 
 type Props = { language: 'ko'|'en'; feed: EventFeed|null; loading: boolean; error: boolean; now: Date; summary?: boolean };
@@ -11,9 +11,14 @@ function EventCard({event,language}:{event:PublicEvent;language:'ko'|'en'}) {
  const c=copy[language], href=eventMapPath(event);
  const dates=event.startDate===event.endDate?event.startDate:`${event.startDate} ~ ${event.endDate}`;
  const times=event.startTime||event.endTime?`${event.startTime??'?'} ~ ${event.endTime??'?'} (KST)`:c.unknownTime;
- return <article className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4 shadow-sm">
+ return <details className="group rounded-xl border border-slate-200 bg-white shadow-sm">
+   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3 py-3 hover:bg-slate-50 [&::-webkit-details-marker]:hidden sm:px-4">
+     <span className="min-w-0"><span className="block break-words text-sm font-black text-primary sm:text-base">{event.title}</span>
+       <span className="mt-1 block text-xs text-slate-600">{event.floor} · {dates}</span></span>
+     <span aria-hidden="true" className="shrink-0 text-primary transition-transform group-open:rotate-180">⌄</span>
+   </summary>
+   <article className="border-t border-slate-200 px-3 pb-3 pt-3 sm:px-4">
    <p className="text-xs font-bold text-primary">{event.floor} · {event.venue}</p>
-   <h3 className="mt-1 break-words text-base font-black text-slate-900">{event.title}</h3>
    <p className="mt-1 break-words text-sm leading-relaxed text-slate-600">{event.description}</p>
    <dl className="mt-3 space-y-1 text-sm text-slate-700">
      <div className="flex gap-2"><dt className="font-bold shrink-0">{c.when}</dt><dd>{dates} · {times}{event.scheduleNote && <span className="block text-xs text-slate-500">{event.scheduleNote}</span>}</dd></div>
@@ -24,11 +29,13 @@ function EventCard({event,language}:{event:PublicEvent;language:'ko'|'en'}) {
      <a className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-3 text-sm font-bold text-primary" href={event.sourceUrl} target="_blank" rel="noopener noreferrer">{c.source} · {event.sourceName}</a>
      {href ? <Link className="inline-flex min-h-11 items-center rounded-lg bg-primary px-3 text-sm font-bold text-white" to={href}>{c.map}</Link> : <p className="text-xs text-slate-500">{c.other}</p>}
    </div>
- </article>;
+ </article>
+ </details>;
 }
 export default function PublicEventsPanel({ language, feed, loading, error, now, summary=false }:Props) {
  const c=copy[language];
  const [floor,setFloor]=useState('all');
+ const location=useLocation();
  const groups=groupVisibleEvents(feed?.events??[],now);
  const floors=[...new Set([...groups.today,...groups.upcoming].map(e=>e.floor))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
  const activeFloor=floors.includes(floor)?floor:'all';
@@ -36,7 +43,7 @@ export default function PublicEventsPanel({ language, feed, loading, error, now,
  const upcoming=groups.upcoming.filter(e=>activeFloor==='all'||e.floor===activeFloor);
  const failed=error || (!!feed && feed.rejectedCount>0 && feed.events.length===0);
  const count=today.length+upcoming.length;
- if(summary) return <Link to="/events" aria-label={c.headline} className="flex min-h-10 min-w-0 items-center gap-2 overflow-hidden rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-primary sm:text-sm">
+ if(summary) return <Link to="/events" state={{eventBackground:location}} aria-haspopup="dialog" aria-label={c.headline} className="flex min-h-10 min-w-0 items-center gap-2 overflow-hidden rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-primary sm:text-sm">
    <span aria-hidden="true" className="shrink-0">📅</span><span className="shrink-0">{c.short}</span>
    <span className="min-w-0 flex-1 truncate text-slate-600" role="status">{loading?c.loading:failed?c.error:`${c.today} ${groups.today.length} · ${c.upcoming} ${groups.upcoming.length}`}</span>
    <span aria-hidden="true" className="shrink-0">→</span>

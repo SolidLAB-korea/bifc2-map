@@ -33,3 +33,10 @@ test('full page offers floor filter including 22F; summary has no event cards',(
  assert.match(full,/aria-label="Filter by floor"/);assert.match(full,/value="22F"/);assert.match(full,/value="3F"/);
  const compact=render({summary:true,feed:feed(records),language:'en'});assert.doesNotMatch(compact,/<article|<select|2026-12-25/);
 });
+test('event list contains collapsed title summaries; details are not expanded initially',()=>{
+ const html=render({feed:feed([demo])});
+ assert.match(html,/<details\b[^>]*>/);
+ assert.match(html,/<summary\b[^>]*>[\s\S]*?검증 마켓[\s\S]*?<\/summary>/);
+ assert.doesNotMatch(html,/<details\b[^>]*\bopen(?:=|\s|>)/);
+ assert.match(html,/https:\/\/example\.com\/official/);
+});

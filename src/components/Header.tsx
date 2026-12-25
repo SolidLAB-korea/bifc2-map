@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useI18n } from "../i18n";
 import type { ThemeId } from "../utils/theme";
 import ThemeSelector from "./ThemeSelector";
@@ -10,6 +10,7 @@ type HeaderProps = {
 
 export default function Header({ selectedTheme, onThemeSelect }: HeaderProps) {
   const { language, setLanguage, t } = useI18n();
+  const location = useLocation();
   const nextLanguage = language === "ko" ? "en" : "ko";
 
   return (
@@ -31,6 +32,8 @@ export default function Header({ selectedTheme, onThemeSelect }: HeaderProps) {
           </button>
           <Link
             to="/events"
+            state={{eventBackground:location}}
+            aria-haspopup="dialog"
             className="hidden rounded-lg border border-white/30 px-3 py-2 text-xs font-bold text-white sm:flex sm:min-h-11 sm:items-center sm:text-sm"
             aria-label={`${t("events")} page`}
           >
