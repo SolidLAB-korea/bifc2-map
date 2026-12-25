@@ -237,6 +237,9 @@ export default function HomePage() {
     }
   };
 
+  const mapRow = isAdmin ? "lg:row-start-2" : "lg:row-start-1";
+  const detailRow = isAdmin ? "lg:row-start-3" : "lg:row-start-2";
+
   return (
     <>
       <div className="flex h-[calc(100dvh-8.5rem)] min-h-[30rem] flex-col sm:hidden">
@@ -283,9 +286,8 @@ export default function HomePage() {
       </section>
 
       <div className="grid min-w-0 gap-2 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
-        <section className="grid min-w-0 gap-2 sm:gap-4">
           {isAdmin && (
-            <>
+            <section className="grid min-w-0 gap-2 sm:gap-4 lg:col-start-1 lg:row-start-1">
               <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-panel">
                 <div>
                   <p className="text-sm font-black text-primary">통로 설정</p>
@@ -310,9 +312,10 @@ export default function HomePage() {
                   onSaved={() => setRouteGraphVersion((version) => version + 1)}
                 />
               )}
-            </>
+            </section>
           )}
 
+          <div className={`min-w-0 lg:col-start-1 ${mapRow}`}>
           <MapView
             key={`${selectedFloor}-${routeGraphVersion}`}
             floor={selectedFloor}
@@ -326,9 +329,10 @@ export default function HomePage() {
             onRoutePointPick={handleRoutePointPick}
             onStoreSelect={handleStoreSelect}
           />
+          </div>
 
           {selectedStore && (
-            <aside className="hidden rounded-lg border border-slate-200 bg-white p-5 shadow-panel lg:block" aria-label={t("selectedStore")}>
+            <aside className={`hidden rounded-lg border border-slate-200 bg-white p-5 shadow-panel lg:block lg:col-start-1 ${detailRow}`} aria-label={t("selectedStore")}>
               <div className="mb-4 flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-sm font-black text-accent">{categoryLabel(selectedStore.category)}</p>
@@ -362,15 +366,16 @@ export default function HomePage() {
               </div>
             </aside>
           )}
-        </section>
 
-        <section className="rounded-lg border border-slate-200 bg-white p-3 shadow-panel sm:p-4 lg:sticky lg:top-24" aria-label={t("searchResults")}>
-          <div className="mb-2 flex items-center justify-between gap-3 sm:mb-3">
+        <section className={`min-w-0 rounded-lg border border-slate-200 bg-white p-3 shadow-panel sm:p-4 lg:relative lg:col-start-2 ${mapRow} lg:self-stretch lg:min-h-0 lg:overflow-hidden lg:p-0`} aria-label={t("searchResults")}>
+          <div className="lg:absolute lg:inset-0 lg:flex lg:flex-col lg:p-4">
+          <div className="mb-2 flex shrink-0 items-center justify-between gap-3 sm:mb-3">
             <h2 className="text-base font-black text-primary sm:text-lg">{t("searchResults")}</h2>
             <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold text-accent sm:px-3 sm:text-sm">
               {isStoresLoading ? "..." : `${filteredStores.length} ${t("placesCount")}`}
             </span>
           </div>
+          <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pr-1" tabIndex={0} aria-label={t("searchResults")}>
           {isStoresLoading ? (
             <p className="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm font-bold text-slate-500">
               {t("loadingStore")}
@@ -378,6 +383,8 @@ export default function HomePage() {
           ) : (
             <StoreList stores={filteredStores} selectedStoreId={selectedStore?.id} onStoreSelect={handleStoreSelect} />
           )}
+          </div>
+          </div>
         </section>
       </div>
 
