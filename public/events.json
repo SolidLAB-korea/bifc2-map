@@ -1,0 +1,31 @@
+{
+  "updatedAt": "2026-12-25T12:24:21Z",
+  "events": [
+    {
+      "id": "f22-refresh-room-dec-2026",
+      "title": "f22 12월 리프레시룸 1시간 무료 체험",
+      "startDate": "2026-12-16",
+      "endDate": "2026-12-31",
+      "startTime": "09:00",
+      "endTime": "18:00",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "scheduleNote": "12/16 공지 기준, 실제 개시일 미기재. 평일 운영이며 공휴일·잔여 시간·외부 방문 조건은 운영실 확인.",
+      "floor": "22F",
+      "venue": "BIFC2 f22 리프레시룸 (22층)",
+      "description": "1인 휴식 공간을 12월 중 한 시간 무료로 이용해 볼 수 있는 체험 안내입니다. 기존 유료 이용과 구분되며, 신청 가능 여부는 운영실에 확인하세요.",
+      "fee": "1시간 무료 체험",
+      "booking": "22층 라운지 인포데스크로 문의·신청",
+      "sourceUrl": "https://f22.co.kr/article/7JHLADXG?list=/notice",
+      "sourceName": "f22 공식 소식",
+      "verifiedAt": "2026-12-25T12:24:21Z",
+      "status": "confirmed",
+      "visibility": "public"
+    }
+  ]
+}

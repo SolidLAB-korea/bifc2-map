@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import { useTheme } from "./hooks/useTheme";
 import FavoritesPage from "./pages/FavoritesPage";
 import HomePage from "./pages/HomePage";
+import EventsPage from "./pages/EventsPage";
 import StoreDetailPage from "./pages/StoreDetailPage";
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/favorites" element={<FavoritesPage />} />
+        <Route path="/events" element={<EventsPage />} />
         <Route path="/stores/:id" element={<StoreDetailPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

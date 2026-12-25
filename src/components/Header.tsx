@@ -30,6 +30,13 @@ export default function Header({ selectedTheme, onThemeSelect }: HeaderProps) {
             {t("languageToggle")}
           </button>
           <Link
+            to="/events"
+            className="hidden rounded-lg border border-white/30 px-3 py-2 text-xs font-bold text-white sm:flex sm:min-h-11 sm:items-center sm:text-sm"
+            aria-label={`${t("events")} page`}
+          >
+            {t("events")}
+          </Link>
+          <Link
             to="/favorites"
             className="hidden rounded-lg bg-white px-3 py-2 text-xs font-bold text-primary sm:flex sm:px-4 sm:py-3 sm:text-sm"
             aria-label={`${t("favorites")} page`}

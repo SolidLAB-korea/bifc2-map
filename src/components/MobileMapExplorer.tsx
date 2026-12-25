@@ -74,7 +74,7 @@ export default function MobileMapExplorer({
   };
 
   return (
-    <section className="relative h-[calc(100dvh-8.5rem)] min-h-[30rem] overflow-hidden bg-slate-100 sm:hidden" aria-label={`${floor} ${t("map")}`}>
+    <section className="relative min-h-[24rem] flex-1 overflow-hidden bg-slate-100 sm:hidden" aria-label={`${floor} ${t("map")}`}>
       <div className={`absolute inset-x-0 z-0 overflow-hidden bg-white transition-[top] duration-200 ${isSearchOpen ? "top-[8.5rem]" : "top-[4.5rem]"}`}>
         <div className="relative w-full" style={{ aspectRatio: floorAspectRatioMap[floor] }}>
           {!imageFailed ? (
