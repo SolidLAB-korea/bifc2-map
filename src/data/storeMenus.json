@@ -1,0 +1,244 @@
+{
+  "menus": [
+    {
+      "storeId": "brewants-f1-1785483559253",
+      "storeName": "BREWANTS F1",
+      "floor": "1F",
+      "verifiedAt": "2026-12-28",
+      "menuUrl": "https://pcmap.place.naver.com/restaurant/2067372356/menu/list?locale=ko",
+      "menuSourceName": "네이버 플레이스 메뉴"
+    },
+    {
+      "storeId": "블루샥-bifc2점-1781951323071",
+      "storeName": "블루샥 BIFC2점",
+      "floor": "1F",
+      "verifiedAt": "2026-12-28",
+      "menuUrl": "https://pcmap.place.naver.com/restaurant/2029822661/menu/list?locale=ko",
+      "menuSourceName": "네이버 플레이스 메뉴",
+      "summary": {
+        "scope": "branch",
+        "sourceUrl": "https://app.passorder.co.kr/normal/115e73c6-bf2b-431a-a757-fc2b6c815a52/menus",
+        "sourceName": "블루샥 문현BIFC2점 패스오더 주문 메뉴",
+        "priceBasis": "해당 지점 패스오더 주문 가격",
+        "priceBasisEn": "Branch Passorder prices",
+        "items": [
+          {
+            "name": "나이트 아메리카노",
+            "nameEn": "Night Americano",
+            "priceKrw": 2000
+          },
+          {
+            "name": "디카페인 아메리카노",
+            "nameEn": "Decaf Americano",
+            "priceKrw": 3000
+          },
+          {
+            "name": "피넛라떼",
+            "nameEn": "Peanut Latte",
+            "priceKrw": 3800
+          },
+          {
+            "name": "콜드브루 라떼",
+            "nameEn": "Cold Brew Latte",
+            "priceKrw": 4500
+          }
+        ]
+      }
+    },
+    {
+      "storeId": "스타벅스-bifc2점-1781950813001",
+      "storeName": "스타벅스 BIFC2점",
+      "floor": "1F",
+      "verifiedAt": "2026-12-28",
+      "menuUrl": "https://www.starbucks.co.kr/menu/drink_list.do",
+      "menuSourceName": "스타벅스 공식 음료 메뉴",
+      "summary": {
+        "scope": "brand",
+        "sourceUrl": "https://www.starbucks.co.kr/menu/drink_list.do",
+        "sourceName": "스타벅스 본사 메뉴",
+        "items": [
+          {
+            "name": "카페 아메리카노",
+            "nameEn": "Caffè Americano"
+          },
+          {
+            "name": "카페 라떼",
+            "nameEn": "Caffè Latte"
+          },
+          {
+            "name": "콜드 브루",
+            "nameEn": "Cold Brew"
+          }
+        ]
+      }
+    },
+    {
+      "storeId": "와플샵-bifc2점-1781951503511",
+      "storeName": "와플샵 BIFC2점",
+      "floor": "1F",
+      "verifiedAt": "2026-12-28",
+      "menuUrl": "https://pcmap.place.naver.com/restaurant/2066550972/menu/list?locale=ko",
+      "menuSourceName": "네이버 플레이스 메뉴",
+      "summary": {
+        "scope": "brand",
+        "sourceUrl": "https://waffleshop.co.kr/menu",
+        "sourceName": "와플샵 본사 메뉴",
+        "items": [
+          {
+            "name": "크림치즈 와플",
+            "nameEn": "Cream Cheese Waffle"
+          },
+          {
+            "name": "시나몬 와플",
+            "nameEn": "Cinnamon Waffle"
+          },
+          {
+            "name": "초코 와플",
+            "nameEn": "Choco Waffle"
+          },
+          {
+            "name": "펄솔트 크로플",
+            "nameEn": "Pearl Salt Croffle"
+          }
+        ]
+      }
+    },
+    {
+      "storeId": "daidokoro-bifc2-2f-201-202",
+      "storeName": "다이도코로 BIFC2스퀘어가든점",
+      "floor": "2F",
+      "verifiedAt": "2026-12-28",
+      "menuUrl": "https://pcmap.place.naver.com/restaurant/3237666930/menu/list?locale=ko",
+      "menuSourceName": "네이버 플레이스 메뉴"
+    },
+    {
+      "storeId": "the-taco-booth-bifc2-2f-237-238",
+      "storeName": "더타코부스 BIFC2스퀘어가든점",
+      "floor": "2F",
+      "verifiedAt": "2026-12-28",
+      "menuUrl": "https://pcmap.place.naver.com/restaurant/2001632143/menu/list?locale=ko",
+      "menuSourceName": "네이버 플레이스 메뉴"
+    },
+    {
+      "storeId": "동화고옥-부산-bifc2-스퀘어가든점-1781951854718",
+      "storeName": "동화고옥 부산 BIFC2 스퀘어가든점",
+      "floor": "2F",
+      "verifiedAt": "2026-12-28",
+      "menuUrl": "https://pcmap.place.naver.com/restaurant/2009584383/menu/list?locale=ko",
+      "menuSourceName": "네이버 플레이스 메뉴"
+    },
+    {
+      "storeId": "우동츠지야-1782389725644",
+      "storeName": "우동키노야 BIFC2스퀘어가든점",
+      "floor": "2F",
+      "verifiedAt": "2026-12-28",
+      "menuUrl": "https://pcmap.place.naver.com/restaurant/2022501760/menu/list?locale=ko",
+      "menuSourceName": "네이버 플레이스 메뉴",
+      "summary": {
+        "scope": "brand",
+        "sourceUrl": "https://www.udonkinoya.com/menu/",
+        "sourceName": "우동키노야 본사 메뉴",
+        "items": [
+          {
+            "name": "키노야 붓카케우동",
+            "nameEn": "Kinoya Bukkake Udon"
+          },
+          {
+            "name": "자루우동",
+            "nameEn": "Zaru Udon"
+          },
+          {
+            "name": "마제우동",
+            "nameEn": "Maze Udon"
+          },
+          {
+            "name": "규동",
+            "nameEn": "Gyudon"
+          }
+        ]
+      }
+    },
+    {
+      "storeId": "커피볶는-시골커피-bifc2-스퀘어가든점-1781952437935",
+      "storeName": "커피볶는 시골커피 BIFC2 스퀘어가든점",
+      "floor": "2F",
+      "verifiedAt": "2026-12-28",
+      "menuUrl": "https://pcmap.place.naver.com/restaurant/2005824148/menu/list?locale=ko",
+      "menuSourceName": "네이버 플레이스 메뉴",
+      "summary": {
+        "scope": "brand",
+        "sourceUrl": "https://cigolcoffee.com/home/menu_2.php",
+        "sourceName": "커피볶는 시골커피 본사 메뉴",
+        "items": [
+          {
+            "name": "목장라떼",
+            "nameEn": "Farm Latte"
+          },
+          {
+            "name": "누룽지라떼",
+            "nameEn": "Scorched Rice Latte"
+          },
+          {
+            "name": "맷돌라떼",
+            "nameEn": "Millstone Latte"
+          },
+          {
+            "name": "아메리카노",
+            "nameEn": "Americano"
+          }
+        ]
+      }
+    },
+    {
+      "storeId": "코스모스-부산-1781952029926",
+      "storeName": "코스모스 부산",
+      "floor": "2F",
+      "verifiedAt": "2026-12-28",
+      "menuUrl": "https://pcmap.place.naver.com/restaurant/2019844423/menu/list?locale=ko",
+      "menuSourceName": "네이버 플레이스 메뉴"
+    },
+    {
+      "storeId": "풍조미역-1782161502833",
+      "storeName": "풍조미역",
+      "floor": "2F",
+      "verifiedAt": "2026-12-28",
+      "menuUrl": "https://pcmap.place.naver.com/restaurant/2022729653/menu/list?locale=ko",
+      "menuSourceName": "네이버 플레이스 메뉴"
+    },
+    {
+      "storeId": "proteiner-bifc2-2f-239",
+      "storeName": "프로티너 BIFC2 스퀘어가든점",
+      "floor": "2F",
+      "verifiedAt": "2026-12-28",
+      "menuUrl": "https://m.booking.naver.com/order/bizes/1754201/items/8138960?theme=place&service-target=map-pc&refererCode=menutab&lang=ko&area=bmp",
+      "menuSourceName": "네이버 매장 주문 메뉴"
+    },
+    {
+      "storeId": "형제돼지국밥-비아이에프씨문현점-1781952870862",
+      "storeName": "형제돼지국밥 비아이에프씨문현점",
+      "floor": "2F",
+      "verifiedAt": "2026-12-28",
+      "menuUrl": "https://pcmap.place.naver.com/restaurant/2018027528/menu/list?locale=ko",
+      "menuSourceName": "네이버 플레이스 메뉴",
+      "summary": {
+        "scope": "brand",
+        "sourceUrl": "https://www.1953bros.com/main?preview_mode=1",
+        "sourceName": "1953형제돼지국밥 본사 메뉴",
+        "items": [
+          {
+            "name": "맑은돼지국밥",
+            "nameEn": "Clear Pork Soup with Rice"
+          },
+          {
+            "name": "뽀얀돼지국밥",
+            "nameEn": "Milky Pork Soup with Rice"
+          },
+          {
+            "name": "불꽃돼지국밥",
+            "nameEn": "Spicy Pork Soup with Rice"
+          }
+        ]
+      }
+    }
+  ]
+}

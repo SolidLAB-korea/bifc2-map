@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import FavoriteButton from "../components/FavoriteButton";
 import MapView from "../components/MapView";
 import { StoreFacts } from "../components/StoreBottomSheet";
+import StoreMenu, { getStoreMenu } from "../components/StoreMenu";
 import { floors, stores as defaultStores } from "../data/stores";
 import { useI18n } from "../i18n";
 import type { Floor, Store } from "../types/store";
@@ -75,6 +76,8 @@ export default function StoreDetailPage() {
           {language === "en" ? route.instructionEn : route.instructionKo}
         </p>
 
+        <StoreMenu store={store} />
+
         <section className="mt-4 rounded-lg border border-slate-200 p-3" aria-label={t("actions")}>
           <h3 className="text-sm font-black text-primary">{t("actions")}</h3>
           <div className="mt-3 grid gap-2">
@@ -96,7 +99,7 @@ export default function StoreDetailPage() {
               href={firstExternalUrl(store.links?.website, store.links?.instagram)}
               external
             />
-            <ActionLink label={t("menu")} href={normalizeExternalUrl(store.links?.menu)} external />
+            {!getStoreMenu(store) && <ActionLink label={t("menu")} href={normalizeExternalUrl(store.links?.menu)} external />}
           </div>
         </section>
 

@@ -10,6 +10,7 @@ import SearchBar from "../components/SearchBar";
 import SiteGuide from "../components/SiteGuide";
 import StoreBottomSheet, { StoreFacts } from "../components/StoreBottomSheet";
 import StoreList from "../components/StoreList";
+import StoreMenu from "../components/StoreMenu";
 import StoreManager from "../components/StoreManager";
 import { categories, floors, stores as defaultStores } from "../data/stores";
 import { useI18n } from "../i18n";
@@ -338,6 +339,7 @@ export default function HomePage() {
                 </p>
               )}
               <p className="mt-4 rounded-lg bg-appbg p-4 text-sm leading-6 text-slate-700">{storeText(selectedStore, "description")}</p>
+              <StoreMenu store={selectedStore} />
               <div className="mt-4 grid grid-cols-2 gap-2">
                 <button
                   type="button"

@@ -1,0 +1,7 @@
+# BIFC2 public store menus — approved 2026-12-28
+
+Add a restrained menu section to selected store details (desktop map selection and mobile/desktop full detail). Show 3–5 representative factual names only where official brand/store sources confirm. Show numeric price only for an explicitly branch-specific official merchant/order listing, with channel basis and disclaimer. Brand reference menus are labeled as such and no branch price is inferred. Verified Naver menu deep links are preferred; where absent use official menu pages. No Naver data replication, copied images/descriptions, orders, accounts, API keys, or paid services. No changes to public stores DB, events data, route/map layout, or admin permissions.
+
+Approaches: adding DB columns would require schema and admin changes; dynamic scraping would be unstable and unauthorized. Choose a curated JSON file keyed by exact stable store ID/name/floor, bundled with the existing static site. Reusable presentational card renders only validated records and allows future periodic edit/deploy using the existing GitHub Pages flow. If no trustworthy link/data, do not invent entries or overwrite the original details.
+
+User explicitly approved the prior proposal ("그렇게 해봐").
