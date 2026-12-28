@@ -24,7 +24,7 @@ import { subscribeStoresRealtime } from "../utils/storeSync";
 
 export default function HomePage() {
   const { categoryLabel, language, storeText, t } = useI18n();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("전체");
   const [selectedFloor, setSelectedFloor] = useState<Floor>("1F");
@@ -166,7 +166,17 @@ export default function HomePage() {
     setIsSheetOpen(true);
   };
 
+  // A mobile user action takes priority over an earlier shared-map link.
+  const clearMobileRouteParams = () => {
+    if (!searchParams.has("floor") && !searchParams.has("store")) return;
+    const next = new URLSearchParams(searchParams);
+    next.delete("floor");
+    next.delete("store");
+    setSearchParams(next, { replace: true });
+  };
+
   const handleMobileStoreSelect = (store: Store) => {
+    clearMobileRouteParams();
     setSelectedFloor(store.floor as Floor);
     setSelectedStore(store);
     setPickedRoutePoint(null);
@@ -240,7 +250,7 @@ export default function HomePage() {
 
   return (
     <>
-      <div className="flex h-[calc(100dvh-11.5rem)] min-h-[27rem] flex-col sm:hidden">
+      <div className={`flex min-h-[27rem] flex-col sm:hidden ${selectedStore ? "" : "h-[calc(100dvh-11.5rem)]"}`}>
         <MobileMapExplorer
           floor={selectedFloor}
           stores={floorStores}
@@ -253,9 +263,13 @@ export default function HomePage() {
           isLoading={isStoresLoading}
           onQueryChange={setQuery}
           onCategoryChange={setSelectedCategory}
-          onFloorChange={handleFloorSelect}
+          onFloorChange={(floor) => {
+            clearMobileRouteParams();
+            handleFloorSelect(floor);
+          }}
           onStoreSelect={handleMobileStoreSelect}
           onStoreClear={() => {
+            clearMobileRouteParams();
             setSelectedStore(null);
             setPickedRoutePoint(null);
             setIsSheetOpen(false);
